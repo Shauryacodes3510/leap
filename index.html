@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LEAP | Student Builder Platform</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    <meta name="color-scheme" content="dark" />
+    <link rel="preconnect" href="https://rsms.me/">
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              // Overriding 'purple' classes to use a Violet/Purple palette (Blue + Red mix)
+              purple: {
+                50: '#f5f3ff',
+                100: '#ede9fe',
+                200: '#ddd6fe',
+                300: '#c4b5fd',
+                400: '#a78bfa',
+                500: '#8b5cf6', // Violet-500
+                600: '#7c3aed', // Violet-600
+                700: '#6d28d9', // Violet-700
+                800: '#5b21b6', // Violet-800
+                900: '#4c1d95', // Violet-900
+                950: '#2e1065',
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "recharts": "https://aistudiocdn.com/recharts@^3.2.1",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.22.0",
+    "@supabase/supabase-js": "https://aistudiocdn.com/@supabase/supabase-js@^2.76.1"
+  }
+}
+</script>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+        --brand-purple: #8b5cf6; /* Violet-500 (The Mix) */
+        --brand-cyan: #3b82f6;   /* Blue-500 */
+        --brand-red: #ef4444;    /* Red-500 */
+        --primary-text: #ffffff;
+        --secondary-text: #cccccc;
+        --card-bg: rgba(20, 20, 20, 0.8);
+        --accent: #8b5cf6;
+      }
+      @supports (font-variation-settings: normal) {
+        :root { font-family: 'Inter var', 'Noto Sans Devanagari', sans-serif; }
+      }
+      body {
+        color: var(--primary-text);
+        background-color: transparent;
+        transition: background 0.3s ease;
+        overflow-x: hidden;
+      }
+      
+      #root {
+        position: relative;
+        z-index: 0;
+      }
+
+      body::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -3; /* Behind other background elements */
+        background-color: #000000;
+        pointer-events: none;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1e293b; /* slate-800 */
+      }
+      ::-webkit-scrollbar-thumb {
+        background-color: var(--brand-purple);
+        border-radius: 10px;
+        border: 2px solid #1e293b;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background-color: var(--brand-cyan);
+      }
+      /* For Firefox */
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--brand-purple) #1e293b;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        pointer-events: none;
+        /* Mixed Blue and Red Gradient */
+        background-image: 
+          radial-gradient(circle at top left, var(--brand-cyan) 0%, transparent 25vmax),
+          radial-gradient(circle at bottom right, var(--brand-red) 0%, transparent 25vmax),
+          radial-gradient(circle at top right, var(--brand-purple) 0%, transparent 30vmax),
+          radial-gradient(circle at bottom left, #6366f1 0%, transparent 30vmax);
+        opacity: 0.15;
+      }
+
+      /* New Vibrant Animated Background */
+      #aurora-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+        pointer-events: none;
+        overflow: hidden;
+        filter: blur(40px) saturate(1.5);
+      }
+      .aurora-layer {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.6;
+        animation: aurora-move 20s infinite alternate;
+      }
+      .aurora-layer:nth-child(1) { top: 10%; left: 10%; width: 400px; height: 400px; background: radial-gradient(circle, var(--brand-cyan), transparent 60%); animation-duration: 22s; }
+      .aurora-layer:nth-child(2) { top: 20%; right: 5%; width: 500px; height: 500px; background: radial-gradient(circle, var(--brand-red), transparent 60%); animation-duration: 25s; }
+      .aurora-layer:nth-child(3) { bottom: 15%; left: 25%; width: 350px; height: 350px; background: radial-gradient(circle, var(--brand-purple), transparent 60%); animation-duration: 18s; }
+      .aurora-layer:nth-child(4) { bottom: 5%; right: 20%; width: 450px; height: 450px; background: radial-gradient(circle, #ec4899, transparent 60%); animation-duration: 28s; }
+
+      .futuristic-card {
+        background: rgba(28, 37, 54, 0.6); /* A dark, semi-transparent blueish-gray */
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border-radius: 1rem; /* 16px */
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+      }
+      
+      /* Enhanced Premium Card Style */
+      .premium-card {
+        position: relative;
+        overflow: hidden;
+        background-image: linear-gradient(rgba(15, 23, 42, 0.3), rgba(15, 23, 42, 0.5));
+        background-color: rgba(15, 23, 42, 0.75); /* bg-slate-900/75 */
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+      .premium-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor; mask-composite: exclude;
+        pointer-events: none;
+        transition: all 0.3s ease-out;
+      }
+      .premium-card:hover {
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+      .premium-card:hover::before {
+        background: linear-gradient(135deg, var(--brand-cyan), var(--brand-red));
+        animation: border-glow 2s infinite alternate;
+      }
+      .premium-card-inner {
+        background-color: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        transition: all 0.3s ease;
+      }
+      .premium-card-inner:hover {
+        background-color: rgba(255,255,255,0.1);
+        border-color: rgba(255,255,255,0.2);
+        transform: scale(1.02);
+      }
+
+      /* XP Bar Shimmer */
+      .xp-bar-shimmer::after {
+        content: '';
+        position: absolute; top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+        transform: translateX(-100%);
+        animation: shimmer 2.5s infinite;
+      }
+
+      /* Animations */
+      @keyframes aurora-move { from { transform: translate(0, 0) rotate(0deg) scale(1.2); } to { transform: translate(100px, 50px) rotate(45deg) scale(1.5); } }
+      @keyframes border-glow { from { background: linear-gradient(135deg, var(--brand-cyan), var(--brand-purple)); } to { background: linear-gradient(135deg, var(--brand-red), #EC4899); } }
+      @keyframes shimmer { 100% { transform: translateX(100%); } }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      @keyframes zoom-in { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+      @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 12px 0px var(--brand-purple); opacity: 1; } 50% { box-shadow: 0 0 20px 4px var(--brand-red); opacity: 0.8; } }
+      @keyframes pulse-glow-white { 0%, 100% { box-shadow: 0 0 15px 0px rgba(226, 232, 240, 0.6); } 50% { box-shadow: 0 0 25px 5px rgba(226, 232, 240, 0.4); } }
+      @keyframes slide-up-mobile { from { transform: translateY(100%); } to { transform: translateY(0); } }
+      
+      .animate-fadeInUp { animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+      .animate-slide-up-mobile { animation: slide-up-mobile 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+      @media (min-width: 768px) {
+        .md\:animate-zoom-in { animation: zoom-in 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+      }
+      
+      /* Mobile-specific styles for a darker theme */
+      @media (max-width: 767px) {
+        body::before {
+          opacity: 0.1;
+        }
+        .aurora-layer {
+          opacity: 0.4;
+        }
+      }
+
+      .stagger-children > * { animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; opacity: 0; }
+      .stagger-children > *:nth-child(1) { animation-delay: 0.05s; } .stagger-children > *:nth-child(2) { animation-delay: 0.1s; } .stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+      .stagger-children > *:nth-child(4) { animation-delay: 0.2s; } .stagger-children > *:nth-child(5) { animation-delay: 0.25s; } .stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
+      .stagger-children > *:nth-child(7) { animation-delay: 0.35s; } .stagger-children > *:nth-child(8) { animation-delay: 0.4s; } .stagger-children > *:nth-child(9) { animation-delay: 0.45s; }
+
+      /* Button Styles */
+      .futuristic-button { background-image: linear-gradient(to right, var(--brand-cyan), var(--brand-purple), var(--brand-red)); background-size: 200% auto; transition: all 0.4s ease; box-shadow: 0 4px 15px 0 rgba(139, 92, 246, 0.4); }
+      .futuristic-button:hover { transform: translateY(-3px); box-shadow: 0 8px 25px 0 rgba(239, 68, 68, 0.5); background-position: right center; }
+      .ai-copilot-button-pulse { animation: pulse-glow 2.5s infinite; border-radius: 9999px; }
+      .ai-copilot-button-pulse-white { animation: pulse-glow-white 2.5s infinite; border-radius: 9999px; }
+      .bg-gradient-button { background-image: linear-gradient(to right, var(--brand-cyan), var(--brand-red)); }
+
+      /* Input Styles */
+      .futuristic-input {
+        background-color: rgba(30, 41, 59, 0.6); /* slate-800/60 */
+        border: 1px solid rgba(71, 85, 105, 0.8); /* slate-600/80 */
+        color: #f1f5f9; /* slate-100 */
+        transition: all 0.2s ease-in-out;
+      }
+      .futuristic-input:focus {
+        background-color: rgba(30, 41, 59, 0.8);
+        border-color: var(--brand-purple);
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.4);
+      }
+      .futuristic-input::placeholder {
+        color: #94a3b8; /* slate-400 */
+        opacity: 0.6; /* Translucent as requested */
+      }
+      
+      /* Old animations kept for compatibility */
+      @keyframes slide-up { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+      @keyframes swipe-out-left { to { transform: translateX(-150%) rotate(-15deg); opacity: 0; } }
+      @keyframes swipe-out-right { to { transform: translateX(150%) rotate(15deg); opacity: 0; } }
+
+      /* Swipe Card Onboarding Animations */
+      @keyframes onboarding-swipe-demo {
+        0%, 15% { transform: translateX(0) rotate(0deg); }
+        35% { transform: translateX(-80px) rotate(-8deg); } /* Swipe left */
+        45%, 60% { transform: translateX(0) rotate(0deg); } /* Return to center */
+        80% { transform: translateX(80px) rotate(8deg); } /* Swipe right */
+        90%, 100% { transform: translateX(0) rotate(0deg); } /* Return to center */
+      }
+      @keyframes onboarding-reject-overlay {
+        25%, 35% { opacity: 1; }
+        0%, 15%, 45%, 100% { opacity: 0; }
+      }
+      @keyframes onboarding-accept-overlay {
+        70%, 80% { opacity: 1; }
+        0%, 60%, 90%, 100% { opacity: 0; }
+      }
+      @keyframes onboarding-bg-anim {
+        0%, 100% { opacity: 0; }
+        15%, 90% { opacity: 1; }
+      }
+      @keyframes pulse-arrow {
+        0%, 100% { transform: scale(1); opacity: 0.8; }
+        50% { transform: scale(1.2); opacity: 1; }
+      }
+      .animate-pulse-arrow-left { animation: pulse-arrow 1.5s infinite ease-in-out; }
+      .animate-pulse-arrow-right { animation: pulse-arrow 1.5s infinite ease-in-out; }
+
+      #idea-input::placeholder {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+      }
+      
+      /* Glassmorphism for Admin Panel */
+      .glass-card {
+        background: rgba(28, 37, 54, 0.5); /* A dark, semi-transparent blueish-gray */
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="aurora-background">
+        <div class="aurora-layer"></div>
+        <div class="aurora-layer"></div>
+        <div class="aurora-layer"></div>
+        <div class="aurora-layer"></div>
+    </div>
+    <div id="root"></div>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script src="https://widget.cloudinary.com/v2.0/global/widget.js" type="text/javascript"></script>
+    <script type="module" src="/index.js"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

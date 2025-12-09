@@ -1,0 +1,9 @@
+{
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "name": "leapdone-pfp",
+  "description": "",
+  "prompt": ""
+}
